@@ -85,6 +85,9 @@ async def query_weather(city: str) -> str:
     data = await fetch_weather(city)
     return format_weather(data)
 
-if __name__ == "__main__":
+def main():
     # 以标准 I/O 方式运行 MCP 服务器
     mcp.run(transport='stdio')
+
+if __name__ == "__main__":
+    main()

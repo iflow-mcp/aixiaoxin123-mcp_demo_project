@@ -1,0 +1,24 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "iflow-mcp_aixiaoxin123-mcp_demo_project"
+version = "0.1.0"
+description = "A weather query MCP server supporting stdio and SSE modes"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+    "mcp>=1.0.0",
+    "anthropic>=0.45.0",
+    "openai>=1.0.0",
+    "httpx>=0.27.0",
+    "gradio>=4.0.0",
+    "python-dotenv>=1.0.0",
+]
+
+[tool.hatch.build.targets.wheel]
+packages = ["stdio_demo"]
+
+[project.scripts]
+iflow-mcp_aixiaoxin123-mcp_demo_project = "stdio_demo.weather_server:main"
